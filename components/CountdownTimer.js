@@ -59,7 +59,9 @@ export default function CountdownTimer() {
       }
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const hours = Math.floor(
+        (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+      );
       const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
@@ -71,10 +73,12 @@ export default function CountdownTimer() {
     return () => clearInterval(interval);
   }, []);
 
-  // Progress percentage (from 60 days out to 0)
-  const totalSeconds = LEBARAN_DATE.getTime() - Date.now();
-  const maxDays = 365;
-  const progress = Math.max(0, Math.min(100, (1 - totalSeconds / (maxDays * 86400000)) * 100));
+  // Progress 0% → 100%: dihitung dari awal Ramadan 1446H (19 Feb 2026) sampai Lebaran (20 Mar 2026)
+  // Semakin mendekati Lebaran, bar semakin PENUH
+  const RAMADAN_START = new Date("2026-02-19T00:00:00");
+  const totalDuration = LEBARAN_DATE.getTime() - RAMADAN_START.getTime();
+  const elapsed = Date.now() - RAMADAN_START.getTime();
+  const progress = Math.max(0, Math.min(100, (elapsed / totalDuration) * 100));
 
   if (!timeLeft) {
     return (
@@ -98,7 +102,7 @@ export default function CountdownTimer() {
         <div className="text-6xl mb-4">🎉</div>
         <h2
           className="text-3xl font-bold text-amber-500 mb-2"
-          style={{ fontFamily: 'Cinzel, serif' }}
+          style={{ fontFamily: "Cinzel, serif" }}
         >
           SELAMAT LEBARAN!
         </h2>
@@ -114,11 +118,17 @@ export default function CountdownTimer() {
       {/* Timer display */}
       <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
         <TimeUnit value={timeLeft.days} label="Hari" />
-        <div className="flex items-center justify-center text-amber-500/60 text-2xl font-mono mt-1 sm:mt-2">:</div>
+        <div className="flex items-center justify-center text-amber-500/60 text-2xl font-mono mt-1 sm:mt-2">
+          :
+        </div>
         <TimeUnit value={timeLeft.hours} label="Jam" />
-        <div className="flex items-center justify-center text-amber-500/60 text-2xl font-mono mt-1 sm:mt-2">:</div>
+        <div className="flex items-center justify-center text-amber-500/60 text-2xl font-mono mt-1 sm:mt-2">
+          :
+        </div>
         <TimeUnit value={timeLeft.minutes} label="Menit" />
-        <div className="flex items-center justify-center text-amber-500/60 text-2xl font-mono mt-1 sm:mt-2">:</div>
+        <div className="flex items-center justify-center text-amber-500/60 text-2xl font-mono mt-1 sm:mt-2">
+          :
+        </div>
         <TimeUnit value={timeLeft.seconds} label="Detik" />
       </div>
 
