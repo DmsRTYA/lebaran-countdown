@@ -1,4 +1,4 @@
-# 🌙 LebaranDB — Countdown Lebaran ala SteamDB
+#  🕌LebaranDB — Countdown Lebaran ala SteamDB
 
 Aplikasi web hitungan mundur Lebaran dengan desain terinspirasi SteamDB, dibangun menggunakan Next.js 14 (App Router) dan Tailwind CSS.
 
